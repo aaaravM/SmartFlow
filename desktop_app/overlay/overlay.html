@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartFlow Overlay</title>
+    <link rel="stylesheet" href="overlay.css">
+</head>
+<body>
+    <div class="overlay-container">
+        <div class="overlay-header">
+            <div class="logo">
+                <div class="logo-icon">⚡</div>
+                <span>SmartFlow</span>
+            </div>
+            <button class="close-btn" onclick="closeOverlay()">✕</button>
+        </div>
+
+        <div class="overlay-body" id="overlayBody">
+            <div class="loading-state" id="loadingState">
+                <div class="spinner"></div>
+                <p>Analyzing content...</p>
+            </div>
+
+            <div class="prediction-content" id="predictionContent" style="display: none;">
+                <div class="prediction-header">
+                    <div class="prediction-type">
+                        <div class="type-icon" id="typeIcon">📄</div>
+                        <span id="typeName">Analyzing...</span>
+                    </div>
+                    <div class="confidence-badge" id="confidenceBadge">--</div>
+                </div>
+
+                <div class="prediction-desc" id="predictionDesc">
+                    Detecting content type and destination...
+                </div>
+
+                <div class="confidence-bar">
+                    <div class="confidence-fill" id="confidenceFill" style="width: 0%"></div>
+                </div>
+
+                <div class="transform-preview" id="transformPreview"></div>
+
+                <div class="ml-visualization">
+                    <div class="ml-title">Neural Network Activity</div>
+                    <div class="ml-layers">
+                        <div class="ml-layer">
+                            <span>Input</span>
+                            <div class="layer-nodes">
+                                <div class="node"></div>
+                                <div class="node"></div>
+                                <div class="node"></div>
+                                <div class="node"></div>
+                            </div>
+                        </div>
+                        <div class="ml-layer">
+                            <span>DistilBERT</span>
+                            <div class="layer-nodes">
+                                <div class="node active"></div>
+                                <div class="node active"></div>
+                                <div class="node active"></div>
+                                <div class="node active"></div>
+                            </div>
+                        </div>
+                        <div class="ml-layer">
+                            <span>Fusion</span>
+                            <div class="layer-nodes">
+                                <div class="node"></div>
+                                <div class="node"></div>
+                                <div class="node"></div>
+                                <div class="node"></div>
+                            </div>
+                        </div>
+                        <div class="ml-layer">
+                            <span>Output</span>
+                            <div class="layer-nodes">
+                                <div class="node"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <button class="btn btn-primary" onclick="applyTransform()">
+                        ✨ Apply Transform
+                    </button>
+                    <button class="btn btn-secondary" onclick="closeOverlay()">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="overlay-footer">
+            <div class="status-indicator">
+                <div class="status-dot"></div>
+                <span>Active</span>
+            </div>
+            <span class="model-info">66M params • DistilBERT</span>
+        </div>
+    </div>
+
+    <script src="overlay.js"></script>
+</body>
+</html>
